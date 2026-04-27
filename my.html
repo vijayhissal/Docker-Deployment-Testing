@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <pre>
+        Q3. Docker-Based Deployment with Testing
+        
+        Using:
+        
+        Docker
+         AIM
+        
+        To containerize a Flask application, deploy it using Docker, and perform basic integration testing.
+        
+         STEP 1: Create Flask App
+         app.py
+        Writing
+        
+        from flask import Flask
+        
+        app = Flask(name)
+        
+        @app.route('/')
+        def home():
+        return "Hello Docker Flask"
+        
+        if name == 'main':
+        app.run(host='0.0.0.0', port=5000)
+        
+         requirements.txt
+        Writing
+        
+        Flask
+        
+         STEP 2: Create Dockerfile
+        Writing
+        
+        FROM python:3.9
+        
+        WORKDIR /app
+        
+        COPY . .
+        
+        RUN pip install -r requirements.txt
+        
+        CMD ["python", "app.py"]
+        
+         STEP 3: Build Docker Image
+        docker build -t flask-test-app .
+         STEP 4: Run Container
+        docker rm -f flask-container 2>nul
+        docker run -d -p 5000:5000 --name flask-container flask-test-app
+         STEP 5: Verify Output (Manual Test)
+        
+        Open browser:
+        
+        http://localhost:5000
+        
+         Output:
+        
+        Hello Docker Flask
+         STEP 6: Integration Testing (IMPORTANT)
+         Method 1: Using browser (simple)
+        Open URL
+        Check output text
+         Method 2: Using command (better for exam)
+        curl http://localhost:5000
+        
+         Expected:
+        
+        Hello Docker Flask
+    </pre>
+</body>
+
+</html>
